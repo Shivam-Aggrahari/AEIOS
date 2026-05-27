@@ -1,0 +1,16 @@
+apiVersion: v1
+
+kind: ConfigMap
+
+metadata:
+  name: aeios-config
+  namespace: aeios
+
+data:
+  ASPNETCORE_ENVIRONMENT: "Development"
+
+  POSTGRES_DB: "aeiosdb"
+
+  POSTGRES_USER: "aeios"
+
+  REDIS_HOST: "redis"

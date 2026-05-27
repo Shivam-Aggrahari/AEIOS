@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+
+kind: Ingress
+
+metadata:
+  name: aeios-ingress
+  namespace: aeios
+
+spec:
+  ingressClassName: nginx
+
+  rules:
+    - host: aeios.local
+
+      http:
+        paths:
+          - path: /
+
+            pathType: Prefix
+
+            backend:
+              service:
+                name: aeios-api
+
+                port:
+                  number: 8080

@@ -1,0 +1,78 @@
+services:
+
+  postgres:
+    image: postgres:16
+
+    container_name: aeios-postgres
+
+    restart: always
+
+    environment:
+      POSTGRES_USER: aeios
+      POSTGRES_PASSWORD: aeiospassword
+      POSTGRES_DB: aeiosdb
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aeios -d aeiosdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - aeios-network
+
+  redis:
+    image: redis:7
+
+    container_name: aeios-redis
+
+    restart: always
+
+    ports:
+      - "6379:6379"
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - aeios-network
+
+  api:
+    build:
+      context: ./backend/AEIOS.API
+      dockerfile: Dockerfile
+
+    container_name: aeios-api
+
+    restart: always
+
+    ports:
+      - "8080:8080"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+      redis:
+        condition: service_healthy
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+    networks:
+      - aeios-network
+
+networks:
+  aeios-network:
+
+volumes:
+  postgres_data:

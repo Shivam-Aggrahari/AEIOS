@@ -1,0 +1,61 @@
+# Node
+node_modules/
+dist/
+.vite/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.*
+
+# VSCode
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# .NET
+bin/
+obj/
+
+# Docker
+docker-data/
+
+# Kubernetes secrets
+secrets.yaml
+
+# Coverage
+coverage/
+
+# Build outputs
+build/
+
+# React
+*.tsbuildinfo
+
+# Redis/Postgres persistence
+*.db
+data/
+
+# Terraform
+.terraform/
+
+# Helm
+charts/
+
+# NuGet
+*.nupkg
+
+# User files
+*.user
+*.suo
+
+# Rider
+.idea/
+
+# Temporary
+tmp/
+temp/
